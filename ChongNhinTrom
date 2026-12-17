@@ -1,0 +1,25 @@
+# Chống nhìn trộm (ChongNhinTrom)
+
+Ứng dụng Android che màn hình khi có người lạ nhìn trộm. App dùng camera trước để nhận diện chủ máy. Khi phát hiện người lạ đang nhìn vào màn hình, app sẽ phủ màn che và cảnh báo.
+
+## Tính năng
+- Nhận diện khuôn mặt chủ máy và những người tin cậy
+- Hỗ trợ nhận diện khi đeo khẩu trang
+- Theo dõi hướng nhìn (gaze) của người lạ
+- Mở khoá bằng cử chỉ bàn tay (MediaPipe Hand Landmarker)
+- Mật khẩu PIN, khoá 30 giây khi nhập sai
+- Chế độ "Chỉ cảnh báo", không che màn
+- Dịch vụ chạy nền, tự khởi động lại sau khi mở máy
+- Tự ngắt camera khi tắt màn hình
+- Không đọc nội dung trên máy
+
+## Công nghệ
+- Java, Android (CameraX, Foreground Service, AccessibilityService)
+- OpenCV: YuNet (phát hiện mặt), SFace (nhận diện mặt)
+- ML Kit Face
+- MediaPipe Hand Landmarker
+
+## Cách build
+1. Tải 3 file model (cần mạng, chạy một lần):
+   ```sh
+   sh fetch_models.sh
